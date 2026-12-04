@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SHUBH LABH Alerts & Notifications</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#176b45"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/icon-192.png"><title>SHUBH LABH Alerts & Notifications</title>
 <style>
 :root{--g:#176b45;--g2:#238657;--bg:#f3f7f4;--ink:#183328;--muted:#65776e;--line:#dce8df;--red:#b42318;--amber:#a66a08;--blue:#245e9b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,Arial}header{background:linear-gradient(120deg,#125638,#238657);color:white;padding:17px 18px;position:sticky;top:0;z-index:3}.head,main{max-width:1150px;margin:auto}.head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1{font-size:20px;margin:0}header small{opacity:.85}main{padding:16px 12px}.row,.actions,.toolbar,.tabs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tabs{overflow:auto;padding-bottom:12px}.between{justify-content:space-between}button{border:0;border-radius:9px;padding:10px 13px;background:var(--g);color:#fff;font-weight:650;cursor:pointer}.secondary{background:#e6f1e9;color:var(--g)}.danger{background:#fff0ef;color:var(--red)}.tab{background:#e6f1e9;color:var(--g);white-space:nowrap}.tab.active{background:var(--g);color:white}.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.card,.box{background:white;border:1px solid var(--line);border-radius:13px;padding:14px;box-shadow:0 2px 8px #173b1b08}.muted{color:var(--muted);font-size:12px}.metric{font-size:24px;font-weight:800;margin-top:4px}h2{font-size:18px;margin:0 0 12px}h3{font-size:14px;margin:0 0 8px}.section{margin-top:14px}input,select,textarea{width:100%;padding:10px;border:1px solid #cbd9cf;border-radius:8px;background:#fff;color:var(--ink);font:inherit}label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.toolbar{margin:10px 0}.toolbar input{max-width:300px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fff}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);font-size:12px}th{background:#f8fbf8;color:var(--muted)}.empty{text-align:center;color:var(--muted);padding:22px}.notice{padding:11px 13px;background:#fff8e8;border:1px solid #f0dfb7;border-radius:9px;color:#77510c;font-size:12px}.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#e8f5ec;color:var(--g);font-size:11px;font-weight:700}.pill.warn{background:#fff4dc;color:var(--amber)}.pill.high{background:#fff0ef;color:var(--red)}.alertitem{display:flex;justify-content:space-between;gap:12px;padding:12px;border-bottom:1px solid var(--line);align-items:flex-start}.alertitem:last-child{border-bottom:0}.alerttitle{font-weight:750}.alertdesc{color:var(--muted);font-size:12px;margin-top:3px}.modal{position:fixed;inset:0;background:#10251dcc;display:none;align-items:center;justify-content:center;padding:12px;z-index:8}.modal.show{display:flex}.dialog{background:#fff;border-radius:14px;padding:18px;width:min(680px,100%);max-height:92vh;overflow:auto}.close{float:right;background:#edf3ee;color:var(--ink)}.toggle{display:flex;align-items:center;gap:8px}.toggle input{width:auto}footer{text-align:center;padding:22px;color:var(--muted);font-size:11px}
 @media(max-width:780px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){main{padding:12px 9px}.grid{gap:8px}.card{padding:11px}.metric{font-size:20px}.formgrid{grid-template-columns:1fr}.toolbar input{max-width:none;flex:1}}
 </style></head><body>
-<header><div class="head"><div><h1>SHUBH LABH · Alerts & Notifications</h1><small>Low stock • Due reminders • Expiry • Tasks • Browser alerts<br><span id="connectionStatus">● Connecting...</span></small></div><div class="row"><button class="secondary" onclick="requestPermission()">Enable browser notifications</button><button class="secondary" onclick="backup()">Backup</button><button class="secondary" onclick="document.getElementById('restoreFile').click()">Restore</button><input id="restoreFile" type="file" accept="application/json" hidden onchange="restore(event)"></div></div></header>
+<header><div class="head"><div><h1>SHUBH LABH · Alerts & Notifications</h1><small>Low stock • Due reminders • Expiry • Tasks • Browser alerts</small></div><div class="row"><small id="syncStatus" style="color:#e6fff0">Checking sync…</small><button class="secondary" onclick="requestPermission()">Enable browser notifications</button><button class="secondary" onclick="backup()">Backup</button></div></div></header>
 <main>
 <div class="tabs"><button class="tab active" data-tab="dashboard">Dashboard</button><button class="tab" data-tab="alerts">Active alerts</button><button class="tab" data-tab="reminders">Reminders</button><button class="tab" data-tab="settings">Settings</button></div>
 <section id="dashboard" class="panel active">
@@ -53,14 +53,34 @@
 <div class="field"><label>Repeat</label><select id="rRepeat"><option value="none">Does not repeat</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></div>
 </div><div class="field section"><label>Notes</label><textarea id="rNotes" rows="2"></textarea></div><div class="actions section"><button type="submit">Save reminder</button><button type="button" class="secondary" onclick="closeModal()">Cancel</button></div></form></div></div>
 <script>
-const KEY='sl_alerts_notifications_v1';
-const DEFAULT_DB={products:[],expiries:[],customerDues:[],supplierDues:[],sales:[],reminders:[],settings:{low:5,expiry:7,customerDue:1000,supplierDue:5000,salesTarget:0,browser:true},seen:{}};
-function loadLocal(){try{return {...DEFAULT_DB,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return structuredClone(DEFAULT_DB)}}
-let db=loadLocal(),backendOnline=false,saveTimer=null;
-function save(){localStorage.setItem(KEY,JSON.stringify(db));clearTimeout(saveTimer);saveTimer=setTimeout(syncToServer,350)}
-async function syncToServer(){try{const r=await fetch('/api/state',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(db)});backendOnline=r.ok;setConnectionStatus()}catch(e){backendOnline=false;setConnectionStatus()}}
-async function loadFromServer(){try{const r=await fetch('/api/state');if(!r.ok)throw new Error('API unavailable');const remote=await r.json();if(remote&&typeof remote==='object'){db={...DEFAULT_DB,...remote};localStorage.setItem(KEY,JSON.stringify(db))}backendOnline=true}catch(e){backendOnline=false;db=loadLocal()}setConnectionStatus()}
-function setConnectionStatus(){const el=document.getElementById('connectionStatus');if(el)el.textContent=backendOnline?'● MySQL connected':'● Local backup mode'}
+const KEY='sl_alerts_notifications_v1';let db=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{reminders:[],settings:{low:5,expiry:7,customerDue:1000,supplierDue:5000,salesTarget:0,browser:true},seen:{}}}catch(e){return{reminders:[],settings:{low:5,expiry:7,customerDue:1000,supplierDue:5000,salesTarget:0,browser:true},seen:{}}}}
+function save(){
+  const payload=JSON.stringify(db);
+  localStorage.setItem(KEY,payload);
+  // Sync the same app state to the Spring Boot + Neon API when online.
+  if(location.protocol==='http:'||location.protocol==='https:'){
+    fetch('/api/state',{method:'PUT',headers:{'Content-Type':'application/json'},body:payload})
+      .then(r=>{if(!r.ok)throw new Error('API '+r.status);setSyncStatus('Cloud synced')})
+      .catch(()=>setSyncStatus('Offline — saved on this device'));
+  }
+}
+function setSyncStatus(message){const el=document.getElementById('syncStatus');if(el)el.textContent=message}
+async function syncFromServer(){
+  if(!(location.protocol==='http:'||location.protocol==='https:'))return;
+  try{
+    const response=await fetch('/api/state',{cache:'no-store'});
+    if(!response.ok)throw new Error('API '+response.status);
+    const remote=await response.json();
+    if(remote && typeof remote==='object'){
+      db={...db,...remote};
+      db.products=db.products||[];db.expiries=db.expiries||[];db.customerDues=db.customerDues||[];db.supplierDues=db.supplierDues||[];db.sales=db.sales||[];db.reminders=db.reminders||[];db.seen=db.seen||{};
+      db.settings=db.settings||{low:5,expiry:7,customerDue:1000,supplierDue:5000,salesTarget:0,browser:true};
+      localStorage.setItem(KEY,JSON.stringify(db));
+      setSyncStatus('Connected to cloud');render();
+    }
+  }catch(e){setSyncStatus('Offline — saved on this device')}
+}
 function uid(){return'AL-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,5).toUpperCase()}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function money(n){return'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:0})}
@@ -96,5 +116,5 @@ function restore(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader(
 function addDemoData(){if(db.products.length||db.customerDues.length||db.supplierDues.length||db.expiries.length||db.sales.length)return;db.products=[];db.expiries=[];db.customerDues=[];db.supplierDues=[];db.sales=[]}
 db.products=db.products||[];db.expiries=db.expiries||[];db.customerDues=db.customerDues||[];db.supplierDues=db.supplierDues||[];db.sales=db.sales||[];db.reminders=db.reminders||[];db.seen=db.seen||{};db.settings=db.settings||{low:5,expiry:7,customerDue:1000,supplierDue:5000,salesTarget:0,browser:true};
 function openDataEntry(){alert('Use the Import Data tools or add reminders. Automatic cross-app data integration is not enabled in this standalone edition.')}
-loadFromServer().then(()=>{refreshAlerts();render()});
-</script><footer>SHUBH LABH General Store · Alerts & Notifications · Local browser edition</footer></body></html>
+refreshAlerts();render();syncFromServer();
+</script><footer>SHUBH LABH General Store · Alerts & Notifications · Local browser edition</footer><script>if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script></body></html>
